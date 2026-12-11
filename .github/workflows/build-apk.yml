@@ -4,7 +4,10 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'www/**'
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icon-*.png'
       - 'package.json'
       - 'capacitor.config.json'
       - '.github/workflows/build-apk.yml'
@@ -17,6 +20,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -f manifest.webmanifest ]; then cp manifest.webmanifest www/; fi
+          if [ -f sw.js ]; then cp sw.js www/; fi
+          if [ -f icon-192.png ]; then cp icon-192.png www/; fi
+          if [ -f icon-512.png ]; then cp icon-512.png www/; fi
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
