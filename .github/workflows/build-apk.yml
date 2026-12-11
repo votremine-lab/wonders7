@@ -81,7 +81,7 @@ jobs:
           if "signingConfigs {" not in s:
               s = s.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
           import re
-          pattern = r"(release\s*\{)"
+          pattern = r"(buildTypes\s*\{[\s\S]*?\brelease\s*\{)"
           s, n = re.subn(pattern, r'\1\n            signingConfig signingConfigs.release', s, count=1)
           if n != 1:
               raise SystemExit("Could not locate release build type in app/build.gradle")
