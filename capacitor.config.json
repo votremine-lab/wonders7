@@ -1,0 +1,11 @@
+{
+  "appId": "com.votremine.wonders7",
+  "appName": "Wonders 7",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
